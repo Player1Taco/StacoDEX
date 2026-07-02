@@ -1,0 +1,16 @@
+{
+  "name": "stacodex-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server exposing StacoDEX (Robinhood Chain) to AI agents: addresses, tokens, quotes, and unsigned swap calldata. Signing stays with the caller.",
+  "bin": { "stacodex-mcp": "server.mjs" },
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "viem": "2.21.44",
+    "zod": "^3.23.8"
+  }
+}

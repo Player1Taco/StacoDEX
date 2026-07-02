@@ -1,0 +1,5 @@
+cache/
+out/
+broadcast/
+.env
+# keep deployments/*.json — they're the source of truth for addresses

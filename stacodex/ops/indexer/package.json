@@ -1,0 +1,13 @@
+{
+  "name": "stacodex-indexer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rebuilds apps/web/public/leaderboard.json from on-chain SwapWithFee events. Run on a cron; state is cached so reruns only scan new blocks.",
+  "scripts": {
+    "index": "node index.mjs"
+  },
+  "dependencies": {
+    "viem": "2.21.44"
+  }
+}

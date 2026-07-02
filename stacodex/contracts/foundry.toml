@@ -1,0 +1,32 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+
+# Auto-detect solc per pragma: core AMM pins 0.5.16 (canonical Uniswap V2),
+# router/tests/scripts use 0.8.26.
+auto_detect_solc = true
+optimizer = true
+optimizer_runs = 999999
+
+# Robinhood Chain is Arbitrum Nitro (launched 2026): Cancun opcodes supported.
+evm_version = "cancun"
+
+# Allow deploy script to write deployments/<chainId>.json
+fs_permissions = [{ access = "read-write", path = "./deployments" }]
+
+# Compile the 0.8.x router (and any unit importing it) through the IR pipeline.
+# The 0.5.16 core (StacoFactory/StacoPair) is a separate compilation unit and keeps
+# the exact legacy pipeline canonical Uniswap V2 shipped with.
+additional_compiler_profiles = [
+  { name = "via-ir", via_ir = true }
+]
+compilation_restrictions = [
+  { paths = "src/StacoRouter.sol", via_ir = true }
+]
+
+[rpc_endpoints]
+robinhood = "${RH_RPC_URL}"
+robinhood_testnet = "https://rpc.testnet.chain.robinhood.com"
